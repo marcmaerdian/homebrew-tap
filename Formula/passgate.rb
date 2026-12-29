@@ -8,9 +8,9 @@
 class Passgate < Formula
   desc "Answer sudo prompts with AutoFill from the Passwords app, also over ssh"
   homepage "https://github.com/marcmaerdian/Passgate"
-  url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.4/passgate-macos-universal.tar.gz"
-  version "0.1.4"
-  sha256 "1f4170f8a68385018ca3fb88d858775070dce702cb73aca90242bf2017a7d814"
+  url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.6/passgate-macos-universal.tar.gz"
+  version "0.1.6"
+  sha256 "3184be4d6172456fcd7d37312ab14416c865a11f17880dadd9e954e94e550075"
   license "MIT"
 
   head do
@@ -21,13 +21,13 @@ class Passgate < Formula
   depends_on macos: :sequoia
 
   resource "passgate-remote-linux-x86_64" do
-    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.4/passgate-remote-linux-x86_64"
-    sha256 "a7685fe2efe471ae9932185b888d72afe8d0e3a2e985a2fc6af3cedafb7c0193"
+    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.6/passgate-remote-linux-x86_64"
+    sha256 "1a8e744c1d2901922d546012c705cceb391403c93f5360ca4481a4b3431b508d"
   end
 
   resource "passgate-remote-linux-aarch64" do
-    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.4/passgate-remote-linux-aarch64"
-    sha256 "250bd9d94dd7021ff3bf8388fc8f9f4319d1a35e02287a98a38e5ca611596e5a"
+    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.6/passgate-remote-linux-aarch64"
+    sha256 "e7e4e3d736392e58c76260ea78d49e0c9e49bdd4b67ad0cb6b50374f76d20590"
   end
 
   def install
