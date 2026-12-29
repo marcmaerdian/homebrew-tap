@@ -7,26 +7,28 @@
 class Passgate < Formula
   desc "Answer sudo prompts with AutoFill from the Passwords app, also for servers over ssh"
   homepage "https://github.com/marcmaerdian/Passgate"
-  url "https://github.com/marcmaerdian/Passgate/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "5732d3e60c84b2091a2bab5ce7ead38f7c6f89311a9d9339147d8f1e7a5a249d"
+  url "https://github.com/marcmaerdian/Passgate/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "f0b6ccd5229fcf5760479e7f48d1bedb10de3c272b38e7efa02fb70c5827d512"
   license "MIT"
 
   depends_on xcode: :build
   depends_on macos: :sequoia
 
   resource "passgate-remote-linux-x86_64" do
-    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.0/passgate-remote-linux-x86_64"
-    sha256 "913e7316417ba3ab28740f41f45e5243547159a67630646b2727a422ab9784c6"
+    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.1/passgate-remote-linux-x86_64"
+    sha256 "b3abc3ad9f4b1f45fb92ff9e3d3e96442427179b1fc4c90410b4bbdc0d10eb12"
   end
 
   resource "passgate-remote-linux-aarch64" do
-    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.0/passgate-remote-linux-aarch64"
-    sha256 "e8ca9f094414cfd1d98f9e449b301c06f641e7f98f933d5ea0934c8bb9e3c51f"
+    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.1/passgate-remote-linux-aarch64"
+    sha256 "7b63cacc1ec57cd348238c234ead1643313806541273e04180d65bdf92504e70"
   end
 
   def install
-    system "swift", "build", "--disable-sandbox", "-c", "release",
-           "--product", "passgate", "--product", "passgate-askpass"
+    # One product per call: with several --product flags, swift build only builds the last one.
+    %w[passgate passgate-askpass].each do |product|
+      system "swift", "build", "--disable-sandbox", "-c", "release", "--product", product
+    end
     bin_path = Utils.safe_popen_read("swift", "build", "-c", "release", "--show-bin-path").chomp
     bin.install "#{bin_path}/passgate", "#{bin_path}/passgate-askpass"
 
