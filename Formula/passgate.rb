@@ -8,9 +8,9 @@
 class Passgate < Formula
   desc "Answer sudo prompts with AutoFill from the Passwords app, also over ssh"
   homepage "https://github.com/marcmaerdian/Passgate"
-  url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.3/passgate-macos-universal.tar.gz"
-  version "0.1.3"
-  sha256 "c75c042163eac521760e759cfb0154982148c07b753bebd743f0c5d5ac92466f"
+  url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.4/passgate-macos-universal.tar.gz"
+  version "0.1.4"
+  sha256 "1f4170f8a68385018ca3fb88d858775070dce702cb73aca90242bf2017a7d814"
   license "MIT"
 
   head do
@@ -21,13 +21,13 @@ class Passgate < Formula
   depends_on macos: :sequoia
 
   resource "passgate-remote-linux-x86_64" do
-    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.3/passgate-remote-linux-x86_64"
-    sha256 "343cb9c34b679614e35d11ac95c8466a1dbe77f1447d8572e15a3f49e308c773"
+    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.4/passgate-remote-linux-x86_64"
+    sha256 "a7685fe2efe471ae9932185b888d72afe8d0e3a2e985a2fc6af3cedafb7c0193"
   end
 
   resource "passgate-remote-linux-aarch64" do
-    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.3/passgate-remote-linux-aarch64"
-    sha256 "305bb77d5dd095f6e494341dddcf2e4d9f69ae1c4e30dfcf4cf3be8ab6485784"
+    url "https://github.com/marcmaerdian/Passgate/releases/download/v0.1.4/passgate-remote-linux-aarch64"
+    sha256 "250bd9d94dd7021ff3bf8388fc8f9f4319d1a35e02287a98a38e5ca611596e5a"
   end
 
   def install
@@ -61,10 +61,8 @@ class Passgate < Formula
         export SUDO_ASKPASS="#{HOMEBREW_PREFIX}/bin/passgate-askpass"
         alias sudo='sudo -A'
 
-      sudo on servers over ssh:
-        passgate setup --host my-server
-        launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/de.marcmaerdian.passgate.agent.plist
-        passgate remote install my-server
+      sudo on a server over ssh:
+        passgate add my-server
 
       Details, and how to remove Passgate: https://github.com/marcmaerdian/Passgate#readme
     EOS
